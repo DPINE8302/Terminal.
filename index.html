@@ -52,14 +52,30 @@
         .s-punct { color: var(--syntax-punctuation); } .s-comment { color: var(--syntax-comment); } .s-error { color: var(--syntax-error); }
         .s-dir { color: var(--syntax-directory); font-weight: 500; }
         .wikipedia-style-button {
-            position: fixed; right: 2rem; top: 50%; transform: translateY(-50%); background-color: var(--wiki-bg); color: var(--wiki-text);
-            border: 1px solid var(--wiki-border); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            font-size: 20px; font-weight: 600; text-decoration: none; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
-            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+            flex-shrink: 0; display: inline-flex; align-items: center; gap: .35rem;
+            padding: 0 10px; min-height: 40px; border-radius: 8px;
+            color: var(--color-text-main); border: 1px solid var(--color-terminal-border);
+            font-size: .83rem; text-decoration: none; background: var(--color-bg-terminal);
         }
-        .wikipedia-style-button:hover { background-color: var(--wiki-bg-hover); border-color: var(--wiki-border-hover); }
-        
+        .wikipedia-style-button:hover { color: var(--syntax-command-name); }
+        .wikipedia-style-button:focus-visible, .skip-animation-button:focus-visible { outline: 2px solid var(--syntax-command-name); outline-offset: 3px; }
+        .terminal-container { height: min(480px, calc(100dvh - 146px)) !important; min-height: 240px; }
+        .terminal-input { min-height: 28px; }
+        @media (max-width: 600px) {
+            body { padding: 16px; min-height: 100dvh; }
+            .page-header, .page-footer { padding: 0; gap: 10px; }
+            .page-header { margin-bottom: 14px; }
+            .page-footer { margin-top: 14px; }
+            .page-footer .role, .page-footer .time { font-size: .77rem; }
+            .wikipedia-style-button { min-height: 44px; }
+            .terminal-container { height: min(540px, calc(100dvh - 118px)) !important; }
+            .terminal-input { min-height: 40px; font-size: 16px; }
+            .terminal-input-area { min-width: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
+
         .skip-animation-button {
             position: absolute; bottom: 2.5rem; right: 0.7rem; background-color: var(--color-bg-terminal); 
             color: var(--suggestion-text); border: 1px solid var(--color-terminal-border); 
@@ -79,10 +95,9 @@
     </style>
 </head>
 <body> 
-    <header class="page-header"><span class="name">Kirati Rattanaporn</span></header>
+    <header class="page-header"><span class="name">Kirati Rattanaporn</span><a href="https://en.wikipedia.org/wiki/Draft:Kirati_Rattanaporn" target="_blank" rel="noopener noreferrer" class="wikipedia-style-button">Biography <span aria-hidden="true">↗</span></a></header>
     <div class="terminal-wrapper"><div id="root" class="w-full h-full flex justify-center items-center"></div></div>
     <footer class="page-footer"><span class="role">technology and creative enthusiast</span><span class="time" id="clock"></span></footer>
-    <a href="https://en.wikipedia.org/wiki/Draft:Kirati_Rattanaporn" target="_blank" rel="noopener noreferrer" class="wikipedia-style-button">W</a>
     
     <script type="text/babel">
         const { useState, useEffect, useRef } = React;
@@ -519,7 +534,7 @@
                     <div className="flex items-center mt-1 shrink-0"> 
                         <span className="mr-0.5 prompt" style={{color: "var(--color-terminal-prompt)"}}>{PROMPT_SYMBOL_DISPLAY}</span> 
                         <div className="terminal-input-area"> 
-                            <input ref={inputRef} type="text" value={inputValue} onChange={handleInputChange} onKeyDown={handleKeyDown} className="terminal-input" disabled={isAnimationActive || isGlitching} autoFocus spellCheck="false" autoComplete="off" aria-label="Terminal input" /> 
+                            <input ref={inputRef} type="text" value={inputValue} onChange={handleInputChange} onKeyDown={handleKeyDown} className="terminal-input" disabled={isAnimationActive || isGlitching} autoFocus={!window.matchMedia('(pointer: coarse)').matches} spellCheck="false" autoComplete="off" aria-label="Terminal input" /> 
                             {displaySuggestionText && <span className="terminal-input-suggestion"><span style={{opacity: 0}}>{inputValue.trim().split(" ")[0]}</span>{displaySuggestionText}</span>} 
                         </div> 
                         {!(isAnimationActive || isGlitching) && <span className="blinking-cursor"></span>} 
