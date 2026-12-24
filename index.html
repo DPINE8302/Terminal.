@@ -57,6 +57,7 @@
             color: var(--color-text-main); border: 1px solid var(--color-terminal-border);
             font-size: .83rem; text-decoration: none; background: var(--color-bg-terminal);
         }
+        .mode-links { display: inline-flex; align-items: center; gap: 16px; }
         .wikipedia-style-button:hover { color: var(--syntax-command-name); }
         .wikipedia-style-button:focus-visible, .skip-animation-button:focus-visible { outline: 2px solid var(--syntax-command-name); outline-offset: 3px; }
         .terminal-container { height: min(480px, calc(100dvh - 146px)) !important; min-height: 240px; }
@@ -95,7 +96,7 @@
     </style>
 </head>
 <body> 
-    <header class="page-header"><span class="name">Kirati Rattanaporn</span><a href="https://en.wikipedia.org/wiki/Draft:Kirati_Rattanaporn" target="_blank" rel="noopener noreferrer" class="wikipedia-style-button">Biography <span aria-hidden="true">↗</span></a></header>
+    <header class="page-header"><span class="name">Kirati Rattanaporn</span><span class="mode-links"><a href="./desktop/" class="wikipedia-style-button">Desktop</a><a href="https://en.wikipedia.org/wiki/Draft:Kirati_Rattanaporn" target="_blank" rel="noopener noreferrer" class="wikipedia-style-button">Biography <span aria-hidden="true">↗</span></a></span></header>
     <div class="terminal-wrapper"><div id="root" class="w-full h-full flex justify-center items-center"></div></div>
     <footer class="page-footer"><span class="role">technology and creative enthusiast</span><span class="time" id="clock"></span></footer>
     
@@ -118,7 +119,7 @@
             'help', 'whoami', 'contact', 'interests', 'achievements', 'projects', 'clear', 'ls',
             'credits', 'theme', 'cat resume.txt', 'secrets', 
             'fortune', 'ascii', 'banana', 'coffee', 'hello', 'matrix', 'reboot', 'sudo',
-            'calc', 'history', 'glitch', 'unlock gui'
+            'calc', 'history', 'glitch', 'unlock gui', 'desktop', 'skills'
         ];
         
         const COMMAND_NOT_FOUND_PHRASES = [
@@ -149,7 +150,7 @@
         };
         function applyTheme(themeName) { const theme = THEMES[themeName] || THEMES.dark; for (const variable in theme) document.documentElement.style.setProperty(variable, theme[variable]); localStorage.setItem('terminalTheme', themeName); }
         function levenshteinDistance(a,b){const an=a?a.length:0,bn=b?b.length:0;if(an===0)return bn;if(bn===0)return an;const m=Array(bn+1);for(let i=0;i<=bn;++i)m[i]=[i];for(let j=0;j<=an;++j)m[0][j]=j;for(let i=1;i<=bn;++i)for(let j=1;j<=an;++j)m[i][j]=b[i-1]===a[j-1]?m[i-1][j-1]:Math.min(m[i-1][j-1]+1,m[i][j-1]+1,m[i-1][j]+1);return m[bn][an]}
-        const TARGET_HELP_OUTPUT = `${S.title('Available commands')} ${S.punct('::')} \n  ${S.cmd('help')}         ${S.punct('=>')} Show this help message\n  ${S.cmd('whoami')}       ${S.punct('=>')} Learn more about me\n  ${S.cmd('contact')}      ${S.punct('=>')} Get in touch\n  ${S.cmd('interests')}    ${S.punct('=>')} View my creative interests\n  ${S.cmd('achievements')} ${S.punct('=>')} See key achievements\n  ${S.cmd('projects')}     ${S.punct('=>')} Explore my projects and showcases\n  ${S.cmd('credits')}      ${S.punct('=>')} View portfolio credits\n  ${S.cmd('theme')}        ${S.punct('=>')} Change terminal theme ${S.punct('(')}e.g., ${S.cmd('theme hacker')}${S.punct(')')}\n  ${S.cmd('secrets')}      ${S.punct('=>')} Reveal hidden commands & fun features\n  ${S.cmd('clear')}        ${S.punct('=>')} Clear the terminal screen ${S.punct('</>')}`;
+        const TARGET_HELP_OUTPUT = `${S.title('Available commands')} ${S.punct('::')} \n  ${S.cmd('help')}         ${S.punct('=>')} Show this help message\n  ${S.cmd('whoami')}       ${S.punct('=>')} Learn more about me\n  ${S.cmd('contact')}      ${S.punct('=>')} Get in touch\n  ${S.cmd('interests')}    ${S.punct('=>')} View my creative interests\n  ${S.cmd('achievements')} ${S.punct('=>')} See key achievements\n  ${S.cmd('projects')}     ${S.punct('=>')} Explore my projects and showcases\n  ${S.cmd('credits')}      ${S.punct('=>')} View portfolio credits\n  ${S.cmd('theme')}        ${S.punct('=>')} Change terminal theme ${S.punct('(')}e.g., ${S.cmd('theme hacker')}${S.punct(')')}\n  ${S.cmd('desktop')}      ${S.punct('=>')} Open the windowed Terminal\n  ${S.cmd('skills')}       ${S.punct('=>')} View technical skills in Desktop\n  ${S.cmd('secrets')}      ${S.punct('=>')} Reveal hidden commands & fun features\n  ${S.cmd('clear')}        ${S.punct('=>')} Clear the terminal screen ${S.punct('</>')}`;
         const SECRETS_HELP_OUTPUT = `${S.title('Secret & Fun Commands')} ${S.punct('::')} \n  ${S.cmd('fortune')}      ${S.punct('=>')} What does the future hold?\n  ${S.cmd('ascii')}        ${S.punct('=>')} My mark.\n  ${S.cmd('banana')}       ${S.punct('=>')} What could it be? ${S.punct('(')}Try: ${S.cmd('banana Hello!')}${S.punct(')')}\n  ${S.cmd('calc')}         ${S.punct('=>')} Crunch some numbers ${S.punct('(')}e.g., ${S.cmd('calc 2+2*3')}${S.punct(')')}\n  ${S.cmd('cat resume.txt')} ${S.punct('=>')} View my (mock) resume\n  ${S.cmd('coffee')}       ${S.punct('=>')} Need a break?\n  ${S.cmd('glitch')}       ${S.punct('=>')} Uh oh, something's not right...\n  ${S.cmd('hello')}        ${S.punct('=>')} Just say hi.\n  ${S.cmd('history')}      ${S.punct('=>')} Recall your steps.\n  ${S.cmd('ls')}           ${S.punct('=>')} List directory contents ${S.punct('(')}e.g., ${S.cmd('ls projects')}, ${S.cmd('ls -a')}${S.punct(')')}\n  ${S.cmd('matrix')}       ${S.punct('=>')} Take the red pill?\n  ${S.cmd('reboot')}       ${S.punct('=>')} Try if you dare.\n  ${S.cmd('sudo')}         ${S.punct('=>')} Feeling powerful?\n  ${S.cmd('unlock gui')}   ${S.punct('=>')} Is there another way to see this?\n  ${S.comment('... and don\'t forget the Konami code or Ctrl+H / Ctrl+K !')} ${S.punct('</>')}`;
         const MOCK_FS_ROOT_LS = `${S.title("Directory listing for /home/win/")}\n  ${S.keyword("drwxr-xr-x")}  2 win  users  4096 Oct 26 10:00 ${S.dir("projects/")}\n  ${S.keyword("drwxr-xr-x")}  2 win  users  4096 Oct 26 09:30 ${S.dir("documents/")} ${S.comment("(empty for now)")}\n  ${S.keyword("drwxr-xr-x")}  2 win  users  4096 Oct 26 09:15 ${S.dir("secrets/")}\n  ${S.keyword("-rw-r--r--")}  1 win  users   128 Oct 25 17:00 ${S.string("welcome.txt")}`;
         const MOCK_PROJECTS_LS = `${S.title("Directory listing for /home/win/projects/")}\n  ${S.keyword("-rw-r--r--")}  1 win  users  1024 Oct 26 10:01 ${S.string("Devw-2.5")}\n  ${S.keyword("-rw-r--r--")}  1 win  users   512 Oct 26 10:02 ${S.string("Terminal-Portfolio")}\n  ${S.keyword("-rw-r--r--")}  1 win  users   256 Oct 26 10:03 ${S.string("Snakky-Game")}\n  ${S.keyword("-rw-r--r--")}  1 win  users   128 Oct 26 10:04 ${S.string("Draft-Portfolio")}`;
@@ -498,7 +499,9 @@
                     else { const logToDisplay = [...commandHistoryLog].slice(1).reverse(); outputContent = S.title("Command History:") + "\n" + logToDisplay.map((cmd, index) => `  ${S.keyword(String(index + 1).padStart(3, ' '))}. ${S.string(cmd.replace(/</g, "&lt;").replace(/>/g, "&gt;"))}`).join("\n"); }
                 }
                 else if (cmdToExecute === 'glitch') { handleGlitch(); return; }
-                else if (cmdToExecute === 'unlock' && arg1 === 'gui') { outputContent = GUI_MOCKUP_OUTPUT; }
+                else if (cmdToExecute === 'desktop') { window.location.assign('./desktop/'); return; }
+                else if (cmdToExecute === 'skills') { window.location.assign('./desktop/?view=skills'); return; }
+                else if (cmdToExecute === 'unlock' && arg1 === 'gui') { outputContent = GUI_MOCKUP_OUTPUT + '\n<a href="./desktop/" class="wikipedia-style-button">Launch the actual Desktop</a>'; }
                 else { 
                     outputSpeed = GLOBAL_TYPING_SPEED; // Ensure unknown commands are instant
                     const safeCmdInput = commandInput.replace(/</g, "&lt;").replace(/>/g, "&gt;");
