@@ -12,50 +12,14 @@ const SkillsContent = () => {
       </div>
 
       <div className="skill-grid">
-        <div className="skill-category">
-          <div className="skill-category-title">Frontend</div>
-          <ul className="skill-list">
-            {skills.frontend.map((skill, index) => (
-              <li key={index} className="skill-item">{skill}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="skill-category">
-          <div className="skill-category-title">Backend</div>
-          <ul className="skill-list">
-            {skills.backend.map((skill, index) => (
-              <li key={index} className="skill-item">{skill}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="skill-category">
-          <div className="skill-category-title">Database</div>
-          <ul className="skill-list">
-            {skills.database.map((skill, index) => (
-              <li key={index} className="skill-item">{skill}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="skill-category">
-          <div className="skill-category-title">DevOps</div>
-          <ul className="skill-list">
-            {skills.devops.map((skill, index) => (
-              <li key={index} className="skill-item">{skill}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="skill-category">
-          <div className="skill-category-title">Tools</div>
-          <ul className="skill-list">
-            {skills.tools.map((skill, index) => (
-              <li key={index} className="skill-item">{skill}</li>
-            ))}
-          </ul>
-        </div>
+        {Object.entries(skills).filter(([, entries]) => Array.isArray(entries) && entries.length).map(([category, entries]) => (
+          <div className="skill-category" key={category}>
+            <div className="skill-category-title">{category.charAt(0).toUpperCase() + category.slice(1)}</div>
+            <ul className="skill-list">
+              {entries.map((skill) => <li key={skill} className="skill-item">{skill}</li>)}
+            </ul>
+          </div>
+        ))}
       </div>
 
       <div className="content-text" style={{ marginTop: '20px' }}>
